@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:converters="clr-namespace:Proyecto.Converters"
+             x:Class="Proyecto.App">
+    <!--
+        Define global resources and styles here, that apply to all pages in your app.
+    -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Paleta de Colores Azules -->
+            <Color x:Key="AzulPrimario">#1E88E5</Color>
+            <Color x:Key="AzulOscuro">#0D47A1</Color>
+            <Color x:Key="AzulClaro">#64B5F6</Color>
+            <Color x:Key="AzulAcento">#42A5F5</Color>
+            <Color x:Key="AzulCielo">#E3F2FD</Color>
+            <Color x:Key="AzulMedianoche">#1565C0</Color>
+
+            <!-- Colores Complementarios -->
+            <Color x:Key="BlancoFondo">#FFFFFF</Color>
+            <Color x:Key="FondoClaro">#F5F9FC</Color>
+            <Color x:Key="TextoPrimario">#212121</Color>
+            <Color x:Key="TextoSecundario">#757575</Color>
+            <Color x:Key="ColorSombra">#20000000</Color>
+
+            <!-- Gradientes -->
+            <LinearGradientBrush x:Key="GradientePrimario" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="{StaticResource AzulOscuro}" Offset="0.0" />
+                <GradientStop Color="{StaticResource AzulPrimario}" Offset="1.0" />
+            </LinearGradientBrush>
+
+            <LinearGradientBrush x:Key="GradienteClaro" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="{StaticResource AzulCielo}" Offset="0.0" />
+                <GradientStop Color="{StaticResource BlancoFondo}" Offset="1.0" />
+            </LinearGradientBrush>
+
+            <!-- Convertidores -->
+            <converters:StringNullOrEmptyBoolConverter x:Key="StringNullOrEmptyBoolConverter" />
+            <converters:IntToProgressConverter x:Key="IntToProgressConverter" />
+        </ResourceDictionary>        
+    </Application.Resources>
+</Application>

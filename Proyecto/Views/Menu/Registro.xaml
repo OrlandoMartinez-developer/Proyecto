@@ -1,0 +1,368 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Proyecto.ViewModels"
+             xmlns:lottie="clr-namespace:Lottie.Forms;assembly=Lottie.Forms"
+             x:Class="Proyecto.Views.Registro"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource BlancoFondo}">
+
+   
+
+    <Grid>
+        <!-- Fondo con gradiente -->
+        <BoxView Background="{StaticResource GradientePrimario}" />
+
+        <!-- Decoración circular superior -->
+        <BoxView WidthRequest="250"
+                 HeightRequest="250"
+                 CornerRadius="125"
+                 Background="{StaticResource AzulClaro}"
+                 Opacity="0.15"
+                 HorizontalOptions="End"
+                 VerticalOptions="Start"
+                 Margin="0,-100,-100,0" />
+
+        <!-- Contenido Principal -->
+        <ScrollView>
+            <Grid Padding="30,60,30,30">
+
+                <StackLayout Spacing="20"
+                             VerticalOptions="Center">
+
+                    <!-- Botón Volver -->
+                    <Frame WidthRequest="40"
+                           HeightRequest="40"
+                           CornerRadius="20"
+                           BackgroundColor="{StaticResource BlancoFondo}"
+                           Padding="0"
+                           HasShadow="True"
+                           HorizontalOptions="Start"
+                           Margin="0,0,0,10">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ComandoVolver}" />
+                        </Frame.GestureRecognizers>
+                        <Label Text="←"
+                               FontSize="24"
+                               TextColor="{StaticResource AzulPrimario}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                        <Frame.Triggers>
+                            <DataTrigger TargetType="Frame"
+                                       Binding="{Binding MostrarAnimacion}"
+                                       Value="True">
+                                <Setter Property="IsVisible" Value="False" />
+                            </DataTrigger>
+                        </Frame.Triggers>
+                    </Frame>
+
+                    <!-- Encabezado -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Crear Cuenta"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource BlancoFondo}"
+                               HorizontalOptions="Start">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                           Binding="{Binding MostrarAnimacion}"
+                                           Value="True">
+                                    <Setter Property="IsVisible" Value="False" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+
+                        <Label Text="Regístrate para comenzar"
+                               FontSize="16"
+                               TextColor="{StaticResource AzulCielo}"
+                               Opacity="0.9"
+                               HorizontalOptions="Start">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                           Binding="{Binding MostrarAnimacion}"
+                                           Value="True">
+                                    <Setter Property="IsVisible" Value="False" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </StackLayout>
+
+                    <!-- Formulario de Registro -->
+                    <StackLayout Spacing="18"
+                                 Margin="0,15,0,0">
+
+                        <StackLayout.Triggers>
+                            <DataTrigger TargetType="StackLayout"
+                                       Binding="{Binding MostrarAnimacion}"
+                                       Value="True">
+                                <Setter Property="IsVisible" Value="False" />
+                            </DataTrigger>
+                        </StackLayout.Triggers>
+
+                        <!-- Campo Nombre -->
+                        <StackLayout Spacing="5">
+                            <Frame BackgroundColor="{StaticResource BlancoFondo}"
+                                   CornerRadius="15"
+                                   HasShadow="True"
+                                   Padding="0">
+                                <StackLayout Orientation="Horizontal"
+                                           Padding="15,5">
+                                    <Label Text="👤"
+                                           FontSize="20"
+                                           VerticalOptions="Center"
+                                           Margin="0,0,10,0" />
+                                    <Entry Placeholder="Nombre completo"
+                                           Text="{Binding Nombre}"
+                                           TextColor="{StaticResource TextoPrimario}"
+                                           PlaceholderColor="{StaticResource TextoSecundario}"
+                                           HorizontalOptions="FillAndExpand"
+                                           VerticalOptions="Center" />
+                                </StackLayout>
+                            </Frame>
+                        </StackLayout>
+
+                        <!-- Campo Correo -->
+                        <StackLayout Spacing="5">
+                            <Frame BackgroundColor="{StaticResource BlancoFondo}"
+                                   CornerRadius="15"
+                                   HasShadow="True"
+                                   Padding="0"
+                                   BorderColor="{Binding CorreoEsValido, Converter={StaticResource BoolToColorConverter}}">
+                                <StackLayout Orientation="Horizontal"
+                                           Padding="15,5">
+                                    <Label Text="📧"
+                                           FontSize="20"
+                                           VerticalOptions="Center"
+                                           Margin="0,0,10,0" />
+                                    <Entry Placeholder="Correo electrónico"
+                                           Text="{Binding Correo}"
+                                           Keyboard="Email"
+                                           TextColor="{StaticResource TextoPrimario}"
+                                           PlaceholderColor="{StaticResource TextoSecundario}"
+                                           HorizontalOptions="FillAndExpand"
+                                           VerticalOptions="Center" />
+                                </StackLayout>
+                            </Frame>
+                            <Label Text="{Binding ErrorCorreo}"
+                                   TextColor="#EF5350"
+                                   FontSize="12"
+                                   IsVisible="{Binding CorreoEsValido, Converter={StaticResource InverseBoolConverter}}"
+                                   Margin="10,0,0,0" />
+                        </StackLayout>
+
+                        <!-- Campo Contraseña -->
+                        <StackLayout Spacing="5">
+                            <Frame BackgroundColor="{StaticResource BlancoFondo}"
+                                   CornerRadius="15"
+                                   HasShadow="True"
+                                   Padding="0">
+                                <StackLayout Orientation="Horizontal"
+                                           Padding="15,5">
+                                    <Label Text="🔒"
+                                           FontSize="20"
+                                           VerticalOptions="Center"
+                                           Margin="0,0,10,0" />
+                                    <Entry Placeholder="Contraseña"
+                                           Text="{Binding Contrasena}"
+                                           IsPassword="True"
+                                           TextColor="{StaticResource TextoPrimario}"
+                                           PlaceholderColor="{StaticResource TextoSecundario}"
+                                           HorizontalOptions="FillAndExpand"
+                                           VerticalOptions="Center" />
+                                </StackLayout>
+                            </Frame>
+
+                            <!-- Indicador de fuerza de contraseña -->
+                            <Grid ColumnDefinitions="*,Auto"
+                                  Margin="10,5,10,0"
+                                  IsVisible="{Binding Contrasena, Converter={StaticResource StringNullOrEmptyBoolConverter}}">
+                                <ProgressBar Grid.Column="0"
+                                           Progress="{Binding FuerzaContrasena, Converter={StaticResource IntToProgressConverter}}"
+                                           ProgressColor="{Binding ColorFuerzaContrasena}"
+                                           VerticalOptions="Center" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding TextoFuerzaContrasena}"
+                                       TextColor="{Binding ColorFuerzaContrasena}"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       Margin="10,0,0,0"
+                                       VerticalOptions="Center" />
+                            </Grid>
+
+                            <Label Text="{Binding ErrorContrasena}"
+                                   TextColor="#EF5350"
+                                   FontSize="12"
+                                   IsVisible="{Binding ContrasenaEsValida, Converter={StaticResource InverseBoolConverter}}"
+                                   Margin="10,0,0,0" />
+                        </StackLayout>
+
+                        <!-- Campo Confirmar Contraseña -->
+                        <StackLayout Spacing="5">
+                            <Frame BackgroundColor="{StaticResource BlancoFondo}"
+                                   CornerRadius="15"
+                                   HasShadow="True"
+                                   Padding="0">
+                                <StackLayout Orientation="Horizontal"
+                                           Padding="15,5">
+                                    <Label Text="🔑"
+                                           FontSize="20"
+                                           VerticalOptions="Center"
+                                           Margin="0,0,10,0" />
+                                    <Entry Placeholder="Confirmar contraseña"
+                                           Text="{Binding ConfirmarContrasena}"
+                                           IsPassword="True"
+                                           TextColor="{StaticResource TextoPrimario}"
+                                           PlaceholderColor="{StaticResource TextoSecundario}"
+                                           HorizontalOptions="FillAndExpand"
+                                           VerticalOptions="Center" />
+                                </StackLayout>
+                            </Frame>
+                            <Label Text="{Binding ErrorConfirmarContrasena}"
+                                   TextColor="#EF5350"
+                                   FontSize="12"
+                                   IsVisible="{Binding ConfirmarContrasenaEsValida, Converter={StaticResource InverseBoolConverter}}"
+                                   Margin="10,0,0,0" />
+                        </StackLayout>
+
+                        <!-- Mensaje de Error -->
+                        <Frame BackgroundColor="#FFEBEE"
+                               BorderColor="#EF5350"
+                               CornerRadius="10"
+                               Padding="15"
+                               IsVisible="{Binding MostrarError}"
+                               HasShadow="False">
+                            <Label Text="{Binding MensajeError}"
+                                   TextColor="#C62828"
+                                   FontSize="14"
+                                   HorizontalTextAlignment="Center" />
+                        </Frame>
+
+                        <!-- Términos y Condiciones -->
+                        <StackLayout Orientation="Horizontal"
+                                   Spacing="10"
+                                   Margin="0,5,0,0">
+                            <CheckBox IsChecked="{Binding AceptaTerminos}"
+                                     Color="{StaticResource BlancoFondo}"
+                                     VerticalOptions="Center" />
+                            <Label VerticalOptions="Center">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="Acepto los "
+                                              TextColor="{StaticResource BlancoFondo}"
+                                              FontSize="13" />
+                                        <Span Text="Términos y Condiciones"
+                                              TextColor="{StaticResource AzulCielo}"
+                                              FontSize="13"
+                                              FontAttributes="Bold"
+                                              TextDecorations="Underline">
+                                            <Span.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding ComandoVerTerminos}" />
+                                            </Span.GestureRecognizers>
+                                        </Span>
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </StackLayout>
+
+                        <!-- Botón Registrar -->
+                        <Frame BackgroundColor="{StaticResource BlancoFondo}"
+                               CornerRadius="25"
+                               HasShadow="True"
+                               Padding="0"
+                               HeightRequest="55"
+                               Margin="0,10,0,0">
+                            <Grid>
+                                <Button Text="Crear Cuenta"
+                                        FontSize="18"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource AzulPrimario}"
+                                        BackgroundColor="Transparent"
+                                        Command="{Binding ComandoRegistrar}" />
+
+                                <ActivityIndicator IsRunning="{Binding EstaOcupado}"
+                                                 IsVisible="{Binding EstaOcupado}"
+                                                 Color="{StaticResource AzulPrimario}"
+                                                 WidthRequest="30"
+                                                 HeightRequest="30" />
+                            </Grid>
+                        </Frame>
+
+                        <!-- Separador -->
+                        <Grid ColumnDefinitions="*,Auto,*"
+                              ColumnSpacing="10"
+                              Margin="0,10,0,0">
+                            <BoxView Grid.Column="0"
+                                    HeightRequest="1"
+                                    BackgroundColor="{StaticResource AzulCielo}"
+                                    Opacity="0.3"
+                                    VerticalOptions="Center" />
+                            <Label Grid.Column="1"
+                                   Text="O"
+                                   TextColor="{StaticResource AzulCielo}"
+                                   FontSize="14"
+                                   VerticalOptions="Center" />
+                            <BoxView Grid.Column="2"
+                                    HeightRequest="1"
+                                    BackgroundColor="{StaticResource AzulCielo}"
+                                    Opacity="0.3"
+                                    VerticalOptions="Center" />
+                        </Grid>
+
+                        <!-- Ya tienes cuenta -->
+                        <StackLayout Orientation="Horizontal"
+                                   HorizontalOptions="Center"
+                                   Spacing="5">
+                            <Label Text="¿Ya tienes cuenta?"
+                                   TextColor="{StaticResource AzulCielo}"
+                                   FontSize="14"
+                                   VerticalOptions="Center" />
+                            <Label Text="Inicia sesión"
+                                   TextColor="{StaticResource BlancoFondo}"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ComandoIniciarSesion}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </StackLayout>
+
+                    </StackLayout>
+
+                </StackLayout>
+
+            </Grid>
+        </ScrollView>
+
+        <!-- Animación de Registro Exitoso -->
+        <Grid IsVisible="{Binding MostrarAnimacion}"
+              BackgroundColor="#CC0D47A1">
+            <StackLayout VerticalOptions="Center"
+                        HorizontalOptions="Center"
+                        Spacing="20">
+
+                <lottie:AnimationView x:Name="AnimacionExito"
+                                     Animation="success_checkmark.json"
+                                     AutoPlay="True"
+                                     WidthRequest="200"
+                                     HeightRequest="200"
+                                     HorizontalOptions="Center" />
+
+                <Label Text="¡Cuenta Creada!"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource BlancoFondo}"
+                       HorizontalOptions="Center" />
+
+                <Label Text="Bienvenido a FlowTask"
+                       FontSize="16"
+                       TextColor="{StaticResource AzulCielo}"
+                       HorizontalOptions="Center" />
+
+            </StackLayout>
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

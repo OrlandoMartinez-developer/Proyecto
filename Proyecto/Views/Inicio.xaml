@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Proyecto.Views.Inicio">
+
+
+    <Grid>
+        <!-- Fondo con gradiente -->
+        <BoxView Background="{StaticResource GradientePrimario}" />
+
+        <!-- Decoración circular superior derecha -->
+        <BoxView WidthRequest="300"
+                 HeightRequest="300"
+                 CornerRadius="150"
+                 Background="{StaticResource AzulClaro}"
+                 Opacity="0.2"
+                 HorizontalOptions="End"
+                 VerticalOptions="Start"
+                 Margin="0,-150,-150,0" />
+
+        <!-- Decoración circular inferior izquierda -->
+        <BoxView WidthRequest="250"
+                 HeightRequest="250"
+                 CornerRadius="125"
+                 Background="{StaticResource AzulAcento}"
+                 Opacity="0.15"
+                 HorizontalOptions="Start"
+                 VerticalOptions="End"
+                 Margin="-100,0,0,-100" />
+
+        <!-- Contenido principal -->
+        <ScrollView>
+            <Grid RowDefinitions="*,Auto" 
+                  Padding="30,60,30,40">
+
+                <!-- Sección Superior: Logo y Bienvenida -->
+                <StackLayout Grid.Row="0"
+                             VerticalOptions="Center"
+                             Spacing="25">
+
+                    <!-- Logo Container -->
+                    <Frame WidthRequest="110"
+                           HeightRequest="110"
+                           CornerRadius="28"
+                           BackgroundColor="{StaticResource BlancoFondo}"
+                           HasShadow="True"
+                           Padding="0"
+                           HorizontalOptions="Center">
+
+                        <Grid>
+                            <!-- Icono de la app -->
+                            <Label Text="✓"
+                                   FontSize="55"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource AzulPrimario}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+
+                    <!-- Título de Bienvenida -->
+                    <StackLayout Spacing="8">
+                        <Label Text="{Binding TextoBienvenida}"
+                               FontSize="18"
+                               TextColor="{StaticResource AzulCielo}"
+                               HorizontalOptions="Center"
+                               Opacity="0.9" />
+
+                        <Label Text="{Binding NombreApp}"
+                               FontSize="44"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource BlancoFondo}"
+                               HorizontalOptions="Center" />
+
+                        <Label Text="{Binding Subtitulo}"
+                               FontSize="15"
+                               TextColor="{StaticResource AzulCielo}"
+                               HorizontalOptions="Center"
+                               Opacity="0.85"
+                               Margin="20,5,20,0"
+                               HorizontalTextAlignment="Center" />
+                    </StackLayout>
+
+                    <!-- Características destacadas -->
+                    <StackLayout Spacing="15"
+                                 Margin="0,30,0,0"
+                                 BindableLayout.ItemsSource="{Binding Caracteristicas}">
+
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="Auto,*" 
+                                      ColumnSpacing="15">
+                                    <Frame Grid.Column="0"
+                                           WidthRequest="45"
+                                           HeightRequest="45"
+                                           CornerRadius="23"
+                                           BackgroundColor="{StaticResource AzulClaro}"
+                                           Padding="0"
+                                           HasShadow="False">
+                                        <Label Text="{Binding Icono}"
+                                               FontSize="22"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center" />
+                                    </Frame>
+                                    <StackLayout Grid.Column="1"
+                                                 VerticalOptions="Center"
+                                                 Spacing="2">
+                                        <Label Text="{Binding Titulo}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource BlancoFondo}" />
+                                        <Label Text="{Binding Descripcion}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource AzulCielo}"
+                                               Opacity="0.8" />
+                                    </StackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+
+                    </StackLayout>
+
+                </StackLayout>
+
+                <!-- Sección Inferior: Botones -->
+                <StackLayout Grid.Row="1"
+                             Spacing="15"
+                             Margin="0,20,0,0">
+
+                    <!-- Botón Ingresar -->
+                    <Frame BackgroundColor="{StaticResource BlancoFondo}"
+                           CornerRadius="25"
+                           HasShadow="True"
+                           Padding="0"
+                           HeightRequest="55">
+                        <Grid>
+                            <Button Text="{Binding TextoBotonIngresar}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource AzulPrimario}"
+                                    BackgroundColor="Transparent"
+                                    Command="{Binding ComandoIngresar}" />
+                        </Grid>
+                    </Frame>
+
+                    <!-- Botón Registrarse -->
+                    <Frame BackgroundColor="Transparent"
+                           BorderColor="{StaticResource BlancoFondo}"
+                           CornerRadius="25"
+                           HasShadow="False"
+                           Padding="0"
+                           HeightRequest="55">
+                        <Grid>
+                            <Button Text="{Binding TextoBotonRegistrar}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource BlancoFondo}"
+                                    BackgroundColor="Transparent"
+                                    Command="{Binding ComandoRegistrar}" />
+                        </Grid>
+                    </Frame>
+
+                    <!-- Opción de invitado -->
+                    <StackLayout Orientation="Horizontal"
+                                 HorizontalOptions="Center"
+                                 Spacing="5"
+                                 Margin="0,10,0,0">
+                        <Label Text="{Binding TextoInvitado}"
+                               FontSize="14"
+                               TextColor="{StaticResource AzulCielo}"
+                               VerticalOptions="Center"
+                               Opacity="0.9" />
+                        <Label Text="{Binding TextoEnlaceInvitado}"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource BlancoFondo}"
+                               VerticalOptions="Center"
+                               TextDecorations="Underline">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ComandoInvitado}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </StackLayout>
+
+                </StackLayout>
+
+            </Grid>
+        </ScrollView>
+
+        <!-- Indicador de carga -->
+        <ActivityIndicator IsRunning="{Binding EstaOcupado}"
+                           IsVisible="{Binding EstaOcupado}"
+                           Color="{StaticResource BlancoFondo}"
+                           WidthRequest="50"
+                           HeightRequest="50"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+
+    </Grid>
+
+</ContentPage>

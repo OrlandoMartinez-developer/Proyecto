@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Shell xmlns="http://xamarin.com/schemas/2014/forms" 
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:Proyecto.Views"
+       x:Class="Proyecto.AppShell"
+       FlyoutBackgroundColor="{StaticResource AzulPrimario}"
+       FlyoutBehavior="Disabled">
+
+    <Shell.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Primary">#1E88E5</Color>
+            <Color x:Key="AzulPrimario">#1E88E5</Color>
+            <Color x:Key="BlancoFondo">#FFFFFF</Color>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <ShellContent Title="Inicio" ContentTemplate="{DataTemplate local:Inicio}" />
+
+</Shell>
