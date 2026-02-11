@@ -1,12 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:lottie="clr-namespace:Lottie.Forms;assembly=Lottie.Forms" xmlns:viewmodels="clr-namespace:Proyecto.ViewModels"
+             xmlns:lottie="clr-namespace:Lottie.Forms;assembly=Lottie.Forms"
+             xmlns:viewmodels="clr-namespace:Proyecto.ViewModels"
              x:Class="Proyecto.Views.Login"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="{StaticResource BlancoFondo}">
-    
-            
 
     <Grid>
         <!-- Fondo con gradiente -->
@@ -30,21 +29,30 @@
                              VerticalOptions="Center">
 
                     <!-- Botón Volver -->
-                    <ImageButton Source="ic_arrow_back.png"
-                                 WidthRequest="24"
-                                 HeightRequest="24"
-                                 BackgroundColor="Transparent"
-                                 HorizontalOptions="Start"
-                                 Margin="0,0,0,20"
-                                 Command="{Binding ComandoVolver}">
-                        <ImageButton.Triggers>
-                            <DataTrigger TargetType="ImageButton"
-                                       Binding="{Binding Source={x:Reference ViewModel}, Path=MostrarAnimacion}"
+                    <Frame WidthRequest="40"
+                           HeightRequest="40"
+                           CornerRadius="20"
+                           BackgroundColor="{StaticResource BlancoFondo}"
+                           Padding="0"
+                           HasShadow="True"
+                           HorizontalOptions="Start"
+                           Margin="0,0,0,20">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ComandoVolver}" />
+                        </Frame.GestureRecognizers>
+                        <Label Text="←"
+                               FontSize="24"
+                               TextColor="{StaticResource AzulPrimario}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                        <Frame.Triggers>
+                            <DataTrigger TargetType="Frame"
+                                       Binding="{Binding MostrarAnimacion}"
                                        Value="True">
                                 <Setter Property="IsVisible" Value="False" />
                             </DataTrigger>
-                        </ImageButton.Triggers>
-                    </ImageButton>
+                        </Frame.Triggers>
+                    </Frame>
 
                     <!-- Encabezado -->
                     <StackLayout Spacing="10">
@@ -136,8 +144,14 @@
                                BorderColor="#EF5350"
                                CornerRadius="10"
                                Padding="15"
-                               IsVisible="{Binding MostrarError}"
                                HasShadow="False">
+                            <Frame.Triggers>
+                                <DataTrigger TargetType="Frame"
+                                           Binding="{Binding MostrarError}"
+                                           Value="False">
+                                    <Setter Property="IsVisible" Value="False" />
+                                </DataTrigger>
+                            </Frame.Triggers>
                             <Label Text="{Binding MensajeError}"
                                    TextColor="#C62828"
                                    FontSize="14"
@@ -184,14 +198,26 @@
                                         FontAttributes="Bold"
                                         TextColor="{StaticResource AzulPrimario}"
                                         BackgroundColor="Transparent"
-                                        Command="{Binding ComandoIniciarSesion}"
-                                        IsEnabled="{Binding EstaOcupado, Converter={StaticResource InverseBoolConverter}}" />
+                                        Command="{Binding ComandoIniciarSesion}" />
 
-                                <ActivityIndicator IsRunning="{Binding EstaOcupado}"
-                                                 IsVisible="{Binding EstaOcupado}"
-                                                 Color="{StaticResource AzulPrimario}"
-                                                 WidthRequest="30"
-                                                 HeightRequest="30" />
+                                <ActivityIndicator WidthRequest="30"
+                                                 HeightRequest="30"
+                                                 Color="{StaticResource AzulPrimario}">
+                                    <ActivityIndicator.Triggers>
+                                        <DataTrigger TargetType="ActivityIndicator"
+                                                   Binding="{Binding Ocupado}"
+                                                   Value="True">
+                                            <Setter Property="IsRunning" Value="True" />
+                                            <Setter Property="IsVisible" Value="True" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="ActivityIndicator"
+                                                   Binding="{Binding Ocupado}"
+                                                   Value="False">
+                                            <Setter Property="IsRunning" Value="False" />
+                                            <Setter Property="IsVisible" Value="False" />
+                                        </DataTrigger>
+                                    </ActivityIndicator.Triggers>
+                                </ActivityIndicator>
                             </Grid>
                         </Frame>
 
@@ -244,8 +270,15 @@
         </ScrollView>
 
         <!-- Animación de Candado Exitoso -->
-        <Grid IsVisible="{Binding MostrarAnimacion}"
-              BackgroundColor="#CC0D47A1">
+        <Grid BackgroundColor="#CC0D47A1">
+            <Grid.Triggers>
+                <DataTrigger TargetType="Grid"
+                           Binding="{Binding MostrarAnimacion}"
+                           Value="False">
+                    <Setter Property="IsVisible" Value="False" />
+                </DataTrigger>
+            </Grid.Triggers>
+
             <StackLayout VerticalOptions="Center"
                         HorizontalOptions="Center"
                         Spacing="20">

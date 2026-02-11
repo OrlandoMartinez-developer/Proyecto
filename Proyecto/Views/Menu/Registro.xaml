@@ -126,8 +126,8 @@
                             <Frame BackgroundColor="{StaticResource BlancoFondo}"
                                    CornerRadius="15"
                                    HasShadow="True"
-                                   Padding="0"
-                                   BorderColor="{Binding CorreoEsValido, Converter={StaticResource BoolToColorConverter}}">
+                                   Padding="0">
+
                                 <StackLayout Orientation="Horizontal"
                                            Padding="15,5">
                                     <Label Text="📧"
